@@ -184,6 +184,7 @@ fn agent_launch_plist(channel: Channel) -> Result<plist::Dictionary> {
         plist::Value::String(brand::Helper::Agent.executable_in(&nested)),
     );
     root.insert("KeepAlive".into(), plist::Value::Dictionary(keep_alive));
+    root.insert("ProcessType".into(), plist::Value::String("Interactive".into()));
     Ok(root)
 }
 
